@@ -49,7 +49,7 @@ export default function AuthView() {
         <Text style={styles.title}>City Secrets</Text>
         <Text
           style={{ 
-            fontSize: theme.fontSize.body,
+            fontSize: theme.fontSize.subheading,
             color: theme.colors.textMuted,
           }}
         >
