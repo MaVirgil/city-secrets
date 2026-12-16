@@ -1,17 +1,52 @@
 import * as theme from '../theme.js';
 import { Text, View, StyleSheet, Image } from "react-native";
+import useCurrentLocation from '../hooks/useCurrentLocation.js';
 import Screen from "../components/Screen.js";
-import { useState } from "react";
 import TextField from '../components/TextField.js';
 import Button from '../components/Button.js';
+import curiosityService from '../services/curiosityService.js';
+import { useState } from "react";
+import { useAuth } from '../context/AuthContext.js';
 
 export default function AddCuriosityView({ route, navigation }) {
 
   const { photoUri, takenAt } = route.params;
+  const { user } = useAuth();
+  const {
+    location, 
+    error: locationError, 
+    isLoading: locationIsLoading 
+  } = useCurrentLocation();
   const [title, setTitle] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  let locationText = 'Finding location';
+  if (locationError) {
+    locationText = 'Could not find location';
+  } else if (location) {
+    locationText = `Your location: ${location.lat}, ${location.lng}`;
+  }
 
   async function handlePost() {
-    console.log('posting...', { photoUri, takenAt, title });
+    setIsSubmitting(true);
+    setErrorMessage('');
+    console.log('posting...', { photoUri, takenAt, title, location });
+    try {
+      await curiosityService.createCuriosity({
+        photoUri,
+        title,
+        takenAt,
+        location,
+        authorId: user.uid,
+      });
+      navigation.popToTop();
+    } catch (error) {
+      console.log(error);
+      setErrorMessage('Could not post, please try again later');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -20,10 +55,20 @@ export default function AddCuriosityView({ route, navigation }) {
         <Image source={{ uri: photoUri }} style={styles.thumbnail}/>
         <Text>Taken: {new Date(takenAt).toLocaleString()}</Text>
       </View>
+      <Text>{locationText}</Text>
+      {errorMessage ?
+        <Text 
+          style={{ color: theme.colors.danger }}
+        >
+          {errorMessage}
+        </Text> 
+        : null
+      }
       <TextField
         label='Title'
         placeholder='What did you find...?'
         onChangeText={(text) => setTitle(text)}
+        value={title}
         maxLength={50}
       />
       <View style={styles.warning}>
@@ -34,7 +79,7 @@ export default function AddCuriosityView({ route, navigation }) {
       <Button
         title='Post Curiosity'
         onPress={handlePost}
-        disabled={title.trim() === ''}
+        disabled={title.trim() === '' || !location || isSubmitting}
       />
     </Screen>
   );
