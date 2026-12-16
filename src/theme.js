@@ -22,6 +22,11 @@ export const fontSize = {
   display: 46,
 };
 
+export const thumbnailSize = {
+  width: 84,
+  height: 84,
+}
+
 export const radius = {
   sm: 12,
   md: 16,

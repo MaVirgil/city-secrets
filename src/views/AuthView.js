@@ -80,6 +80,7 @@ export default function AuthView() {
           label='Password'
           secureTextEntry={true}
           placeholder="password"
+          autoCapitalize='none'
           onChangeText={(text) => setPassword(text)}
           value={password}
         />

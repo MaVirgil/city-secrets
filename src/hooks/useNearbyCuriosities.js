@@ -15,7 +15,8 @@ export default function useNearbyCuriosities(location) {
     async function load() {
       setError(null);
       try {
-        await setNearbyCuriosities(curiosityService.getNearbyCuriosities(location));
+        const curiosities = await curiosityService.getNearbyCuriosities(location);
+        setNearbyCuriosities(curiosities);
       } catch (error) {
         setError(error);
       } finally {
