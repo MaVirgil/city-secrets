@@ -30,8 +30,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: theme.colors.surface,
     borderRadius: theme.radius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
     padding: theme.spacing.small,
-    gap: theme.spacing.medium
+    gap: theme.spacing.medium,
   },
   pressed: {
     opacity: 0.8,

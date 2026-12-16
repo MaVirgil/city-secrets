@@ -1,5 +1,4 @@
 import * as theme from '../theme.js';
-import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 import Map from "../components/Map.js";
@@ -10,17 +9,16 @@ export default function DetailView({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <Map curiosity={curiosity} style={styles.map}/>
+      <Map curiosity={curiosity} style={styles.map} />
       <View style={styles.info}>
-        <Image source={{ uri: curiosity.imageUrl }} style={styles.photo}/>
+        <Image source={{ uri: curiosity.imageUrl }} style={styles.photo} />
         <Text style={styles.title}>{curiosity.title}</Text>
-        <Text style={styles.date}>{`Taken ${new Date(curiosity.takenAt).toLocaleDateString()}`}</Text>
+        <Text
+          style={styles.date}
+        >{`Taken ${new Date(curiosity.takenAt).toLocaleDateString()}`}</Text>
       </View>
-      <Pressable
-        style={styles.backBtn}
-        onPress={() => navigation.goBack()}
-      >
-        <Ionicons name='chevron-back' size={24} color={theme.colors.text}/>
+      <Pressable style={styles.backBtn} onPress={() => navigation.goBack()}>
+        <Text style={styles.backIcon}>{'←'}</Text>
       </Pressable>
     </View>
   );
@@ -40,7 +38,7 @@ const styles = StyleSheet.create({
     gap: theme.spacing.small,
     borderTopLeftRadius: theme.radius.lg,
     borderTopRightRadius: theme.radius.lg,
-    marginTop: -theme.radius.lg
+    marginTop: -theme.radius.lg,
   },
   photo: {
     width: '100%',
@@ -67,5 +65,11 @@ const styles = StyleSheet.create({
     top: 40 + theme.spacing.xlarge,
     left: theme.spacing.xlarge,
     elevation: 5,
+  },
+  backIcon: {
+    fontSize: theme.fontSize.heading,
+    lineHeight: theme.fontSize.heading,
+    color: theme.colors.text,
+    marginTop: -8,
   },
 });
