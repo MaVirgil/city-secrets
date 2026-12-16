@@ -1,10 +1,20 @@
-import { Button, Text, View } from "react-native"
-import authService from "../services/authService.js";
+import Screen from "../components/Screen.js";
+import Button from '../components/Button.js';
+import { View, Text } from "react-native";
+import authService from '../services/authService.js';
 
-export default function DashboardView() {
+export default function DashboardView({ navigation }) {
   return (
-    <View>
-      <Text>Dashboard</Text>
-    </View>
+    <Screen>
+      <View>
+        <Text>Dashboard</Text>
+        <Button title='add curiosity' onPress={() => {
+          navigation.navigate('TakePhoto');
+        }}/>
+        <Button title='logout' onPress={() => {
+          authService.logOut();
+        }}/>
+      </View>
+    </Screen>
   );
 }
