@@ -10,6 +10,7 @@ export const colors = {
   danger: '#C42B1C',
   warningBackground: '#FFF4D6',
   warningBorder: '#E9B93A',
+  mapCircleFill: 'rgba(46, 59, 219, 0.15)',
 };
 
 export const fontSize = {

@@ -4,18 +4,20 @@ import * as theme from '../theme.js';
 
 export default function CuriosityCard({ curiosity, onPress }) {
   return (
-    <Pressable 
+    <Pressable
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.container,
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
     >
       <Image source={{ uri: curiosity.imageUrl }} style={styles.photo} />
       <View style={styles.textContainer}>
-        <Text style={styles.title} numberOfLines={2}>{curiosity.title}</Text>
+        <Text style={styles.title} numberOfLines={2}>
+          {curiosity.title}
+        </Text>
         <Text style={styles.metaData}>
           ~{formatDistance(curiosity.distance)} away
+        </Text>
+        <Text style={styles.metaData}>
+          {new Date(curiosity.takenAt).toLocaleDateString()}
         </Text>
       </View>
     </Pressable>

@@ -21,7 +21,7 @@ export default function DashboardView({ navigation }) {
   } = useNearbyCuriosities(location);
 
   function handlePress(curiosity) {
-    console.log(curiosity.id);
+    navigation.navigate('Detail', { curiosity });
   }
 
   let content;

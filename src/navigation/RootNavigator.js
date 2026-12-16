@@ -6,6 +6,7 @@ import DashboardView from "../views/DashboardView.js";
 import AuthView from "../views/AuthView.js";
 import TakePhotoView from "../views/TakePhotoView.js";
 import AddCuriosityView from "../views/AddCuriosityView.js";
+import DetailView from "../views/DetailView.js";
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +27,7 @@ export default function RootNavigator() {
               <Stack.Screen name='Dashboard' component={DashboardView}/>
               <Stack.Screen name='TakePhoto'component={TakePhotoView}/>
               <Stack.Screen name='AddCuriosity' component={AddCuriosityView}/>
+              <Stack.Screen name='Detail' component={DetailView}/>
             </>
           ) : (
             <Stack.Screen name='Auth' component={AuthView}/>
