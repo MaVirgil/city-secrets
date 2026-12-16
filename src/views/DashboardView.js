@@ -34,6 +34,7 @@ export default function DashboardView({ navigation }) {
   } else {
     content = (
       <FlatList
+        style={{ flex: 1 }}
         data={nearbyCuriosities}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
@@ -84,7 +85,6 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
   },
   list: {
-    flex: 1,
     gap: theme.spacing.small 
   },
 });

@@ -31,7 +31,6 @@ export default function AddCuriosityView({ route, navigation }) {
   async function handlePost() {
     setIsSubmitting(true);
     setErrorMessage('');
-    console.log('posting...', { photoUri, takenAt, title, location });
     try {
       await curiosityService.createCuriosity({
         photoUri,

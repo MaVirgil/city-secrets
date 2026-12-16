@@ -1,11 +1,9 @@
 import * as theme from '../theme.js';
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 import Map from "../components/Map.js";
 
 export default function DetailView({ route, navigation }) {
   const { curiosity } = route.params;
-  const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.container}>

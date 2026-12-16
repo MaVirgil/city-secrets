@@ -14,7 +14,6 @@ export default function RootNavigator() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
-    // TODO: replace with spinner during graphics pass
     return <Text>loading...</Text>
   }
 
@@ -25,7 +24,7 @@ export default function RootNavigator() {
           user ? (
             <>
               <Stack.Screen name='Dashboard' component={DashboardView}/>
-              <Stack.Screen name='TakePhoto'component={TakePhotoView}/>
+              <Stack.Screen name='TakePhoto' component={TakePhotoView}/>
               <Stack.Screen name='AddCuriosity' component={AddCuriosityView}/>
               <Stack.Screen name='Detail' component={DetailView}/>
             </>

@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Text, View, StyleSheet, Pressable } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Button from "../components/Button.js";
 import * as theme from '../theme.js';
 import Screen from "../components/Screen.js";
