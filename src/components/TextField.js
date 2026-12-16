@@ -2,7 +2,7 @@ import * as theme from '../theme.js';
 import { StyleSheet } from "react-native";
 import { Text, TextInput, View } from "react-native";
 
-export default function({ label, ...rest}) {
+export default function TextField({ label, ...rest}) {
   return (
     <View style={styles.container}>
       <Text>{label}</Text>
