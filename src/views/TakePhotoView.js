@@ -13,7 +13,6 @@ export default function TakePhotoView({ navigation }) {
 
   async function takePhoto() {
     const photo = await cameraRef.current.takePictureAsync({ quality: 0.5 });
-    console.log(photo.uri);
     navigation.navigate('AddCuriosity', { photoUri: photo.uri, takenAt: Date.now() });
   }
 
