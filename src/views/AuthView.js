@@ -46,7 +46,15 @@ export default function AuthView() {
     <Screen style={styles.container}>
 
       <View style={styles.header}>
-        <Text style={styles.title}>Auth</Text>
+        <Text style={styles.title}>City Secrets</Text>
+        <Text
+          style={{ 
+            fontSize: theme.fontSize.body,
+            color: theme.colors.textMuted,
+          }}
+        >
+          Discover fun little things around your city
+        </Text>
       </View>
 
       <View style={styles.form}>
