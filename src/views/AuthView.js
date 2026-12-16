@@ -50,7 +50,7 @@ export default function AuthView() {
       </View>
 
       <View style={styles.form}>
-        // TODO: make better error message
+        {/* TODO: make better error message */}
         {errorMessage ? <Text style={{ color: theme.colors.danger }}>{errorMessage}</Text> : null}
         <TextField
           label='Email'
