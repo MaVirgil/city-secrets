@@ -7,13 +7,14 @@ import * as theme from '../theme.js';
 import Screen from "../components/Screen.js";
 
 
-export default function TakePhotoView() {
+export default function TakePhotoView({ navigation }) {
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef(null);
 
   async function takePhoto() {
     const photo = await cameraRef.current.takePictureAsync({ quality: 0.5 });
     console.log(photo.uri);
+    navigation.navigate('AddCuriosity', { photoUri: photo.uri, takenAt: Date.now() });
   }
 
   if (!permission) {
