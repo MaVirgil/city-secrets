@@ -74,7 +74,7 @@ export default function AuthView() {
           disabled={isSubmitting}
         />
         <Pressable onPress={toggleMode}>
-          <Text>
+          <Text style={{ color: theme.colors.primary, textAlign: 'center' }}>
             {mode === 'login'
               ? 'No account? Create one'
               : 'Already have an account? Log in'}
