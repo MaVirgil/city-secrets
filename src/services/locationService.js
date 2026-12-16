@@ -1,4 +1,5 @@
 import * as Location from 'expo-location';
+import { GPS_ACCURACY_BUFFER_METERS } from '../constants.js';
 const ONE_MINUTE_MS = 60 * 1000;
 
 async function getCurrentLocation() {
@@ -9,7 +10,7 @@ async function getCurrentLocation() {
 
   const lastKnownPosition = await Location.getLastKnownPositionAsync({
     maxAge: ONE_MINUTE_MS,
-    requiredAccuracy: Location.Accuracy.High,
+    requiredAccuracy: GPS_ACCURACY_BUFFER_METERS,
   });
 
   if (lastKnownPosition) {
