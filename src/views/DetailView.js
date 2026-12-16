@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: theme.radius.lg,
     borderTopRightRadius: theme.radius.lg,
     marginTop: -theme.radius.lg,
+    elevation: 7,
   },
   photo: {
     width: '100%',

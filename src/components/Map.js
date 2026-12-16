@@ -21,6 +21,7 @@ export default function Map({ curiosity, style }) {
       showsUserLocation={true}
       showsScale={true}
       showsCompass={false}
+      userInterfaceStyle='light'
       mapPadding={{ bottom: theme.radius.lg, top: 40 + theme.spacing.xlarge }}
     >
       <Circle
