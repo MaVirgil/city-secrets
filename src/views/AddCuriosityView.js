@@ -8,7 +8,6 @@ import Button from '../components/Button.js';
 import curiosityService from '../services/curiosityService.js';
 import { useState } from "react";
 import { useAuth } from '../context/AuthContext.js';
-import { SEARCH_CIRCLE_RADIUS_METERS } from '../constants.js';
 
 export default function AddCuriosityView({ route, navigation }) {
 
@@ -57,7 +56,7 @@ export default function AddCuriosityView({ route, navigation }) {
         <View style={styles.photoInfo}>
           <View style={styles.takenGroup}>
             <Text style={styles.label}>Photo taken</Text>
-            <Text style={styles.label}>
+            <Text style={styles.takenDate}>
               {formatDateTime(takenAt)}
             </Text>
           </View>
@@ -94,10 +93,6 @@ export default function AddCuriosityView({ route, navigation }) {
 const styles = StyleSheet.create({
   container: {
     gap: theme.spacing.xlarge,
-  },
-  photoDisplay: {
-    flexDirection: 'row',
-    gap: theme.spacing.medium,
   },
   warning: {
     backgroundColor: theme.colors.warningBackground,
