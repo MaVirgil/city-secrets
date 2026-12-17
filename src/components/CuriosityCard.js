@@ -1,5 +1,5 @@
 import { Image, Pressable, StyleSheet, View, Text } from "react-native";
-import { formatDistance } from "../utils/format.js";
+import { formatDateTime, formatDistance } from "../utils/format.js";
 import * as theme from '../theme.js';
 
 export default function CuriosityCard({ curiosity, onPress }) {
@@ -17,7 +17,7 @@ export default function CuriosityCard({ curiosity, onPress }) {
           ~{formatDistance(curiosity.distance)} away
         </Text>
         <Text style={styles.metaData}>
-          {new Date(curiosity.takenAt).toLocaleDateString()}
+          {formatDateTime(curiosity.takenAt)}
         </Text>
       </View>
     </Pressable>

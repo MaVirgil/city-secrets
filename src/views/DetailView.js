@@ -1,6 +1,7 @@
 import * as theme from '../theme.js';
 import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 import Map from "../components/Map.js";
+import { formatDateTime } from '../utils/format.js';
 
 export default function DetailView({ route, navigation }) {
   const { curiosity } = route.params;
@@ -13,7 +14,7 @@ export default function DetailView({ route, navigation }) {
         <Text style={styles.title}>{curiosity.title}</Text>
         <Text
           style={styles.date}
-        >{`Taken ${new Date(curiosity.takenAt).toLocaleDateString()}`}</Text>
+        >{`Taken ${formatDateTime(curiosity.takenAt)}`}</Text>
       </View>
       <Pressable style={styles.backBtn} onPress={() => navigation.goBack()}>
         <Text style={styles.backIcon}>{'←'}</Text>
